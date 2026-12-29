@@ -54,7 +54,7 @@ Date : 29/12/2026
 | Affichage des alertes batterie | OK |
 | Transmission de l'arret d'urgence | OK |
 | Transmission du rearmement | OK |
-| Confirmation vitesse nulle pendant l'arret | A confirmer |
+| Confirmation vitesse nulle pendant l'arret | OK (0.0 km/h) |
 | Commande vocale | A valider avec P5 |
 | Latence de bout en bout | A valider avec P6 |
 
@@ -86,3 +86,15 @@ de latence de bout en bout.
 La validation finale sera realisee apres integration
 des contributions des six membres.
 
+
+## 8. Validation complementaire de l'arret d'urgence
+
+- Activation de l'arret d'urgence : OK.
+- Deceleration progressive jusqu'a 0.0 km/h : OK.
+- Maintien du mode MANUAL : OK.
+- Affichage de l'alerte critique : OK.
+- Rearmement et reprise de la vitesse : OK.
+- Vitesse observee apres rearmement : environ 44 km/h.
+- Temps d'arret : reste a mesurer avec P2 et P6.
+
+Ces tests concernent uniquement le vehicule simule.
