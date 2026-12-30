@@ -28,6 +28,7 @@ from std_msgs.msg import Bool, Float32, String
 from eva_dashboard.map_widget import MapWidget
 
 MODES = ("MANUAL", "ASSISTED", "AUTONOMOUS")
+MODE_NAMES = {"MANUAL": "Manuel", "ASSISTED": "Assisté", "AUTONOMOUS": "Autonome"}
 MODE_COLORS = {"MANUAL": "#cfd3dc", "ASSISTED": "#ffb020", "AUTONOMOUS": "#7bd88f"}
 ALERT_COLORS = {"INFO": "#4aa3ff", "WARNING": "#ffb020", "CRITICAL": "#ff4d4d"}
 
@@ -99,13 +100,15 @@ class MainWindow(QMainWindow):
         self.battery_bar.setFormat("Batterie %p %")
         self.battery_info = QLabel("-")
 
-        self.mode_label = QLabel("MODE : ?")
+        self.mode_label = QLabel("Mode : ?")
         self.mode_label.setStyleSheet("font-size:28px;font-weight:bold;")
         self.mode_label.setAlignment(Qt.AlignCenter)
 
         mode_row = QHBoxLayout()
+        self.mode_buttons = {}
         for m in MODES:
-            b = QPushButton(m)
+            b = QPushButton(MODE_NAMES[m])
+            self.mode_buttons[m] = b
             b.clicked.connect(lambda _checked, mode=m: self.node.request_mode(mode))
             mode_row.addWidget(b)
 
@@ -157,12 +160,19 @@ class MainWindow(QMainWindow):
 
     def on_battery(self, pct, volt, temp):
         self.battery_bar.setValue(int(round(pct * 100)))
-        color = "#ff4d4d" if pct < 0.2 else "#7bd88f"
-        self.battery_bar.setStyleSheet(f"QProgressBar::chunk{{background:{color};}}")
+        # vert > 50 %, orange de 20 a 50 %, rouge sous 20 % (seuil d'alerte)
+        color = "#7bd88f" if pct > 0.5 else "#ffb020" if pct >= 0.2 else "#ff4d4d"
+        self.battery_bar.setStyleSheet(f"QProgressBar{{text-align:center;border:1px solid #555;}}"
+            f"QProgressBar::chunk{{background:{color};}}")
         self.battery_info.setText(f"{volt:.1f} V   {temp:.1f} C")
 
     def on_mode(self, mode):
-        self.mode_label.setText(f"MODE : {mode}")
+        self.mode_label.setText(f"Mode : {MODE_NAMES.get(mode, mode)}")
+        # bouton bleu = mode reellement actif (publie par le vehicule)
+        for name, button in self.mode_buttons.items():
+            style = "background:#1976d2;font-weight:bold;" if name == mode else ""
+            if button.styleSheet() != style:
+                button.setStyleSheet(style)
         color = MODE_COLORS.get(mode, "#e8eaf0")
         self.mode_label.setStyleSheet(f"font-size:28px;font-weight:bold;color:{color};")
 
