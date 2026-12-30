@@ -98,3 +98,33 @@ des contributions des six membres.
 - Temps d'arret : reste a mesurer avec P2 et P6.
 
 Ces tests concernent uniquement le vehicule simule.
+
+## Validation apres integration des six parties
+
+Environnement : Ubuntu 24.04, WSL2, ROS 2 Jazzy.
+Les six contributions sont integrees dans main.
+
+- Compilation ROS 2 : OK.
+- Tests de logique P2 : 7/7.
+- Tests unitaires P5 : 11/11.
+- Reconnaissance vocale et activation autonome : observees.
+- Probleme de batterie oscillante resolu : double instance du simulateur.
+
+### Mesures finales
+
+| Mesure | Moyenne | p95 | Maximum |
+|---|---|---|---|
+| Commande | 1.77 ms | 2.63 ms | 2.91 ms |
+| Intervalle vitesse | 50.01 ms | 50.95 ms | 52.15 ms |
+| Dessin vitesse | 0.56 ms | 0.98 ms | 21.38 ms |
+| Dessin carte | 1.47 ms | 3.21 ms | 14.18 ms |
+
+Commandes : 30/30 reponses.
+Objectif de latence de commande inferieure a 50 ms : atteint.
+
+Donnees brutes : docs/tests/integration_finale/mesures.csv
+Graphique : docs/tests/integration_finale/graphique.svg
+
+Limites : mesures en simulation, hors latence de l'ecran physique.
+Taux d'erreur vocal, ergonomie utilisateur, essais sur banc reel
+et tests vocaux negatifs au microphone a completer.
