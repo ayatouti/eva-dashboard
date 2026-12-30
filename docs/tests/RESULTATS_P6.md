@@ -47,3 +47,20 @@ Le temps d'arret n'a pas ete mesure.
 - Commande vocale
 - Ergonomie avec des utilisateurs
 - Banc vehicule reel
+
+## 5. Mesures complementaires (30/12/2026, latency_probe etendu)
+
+| Mesure | N | Moyenne | p95 | Max |
+|---|---|---|---|---|
+| Demande -> confirmation | 30 | 1,89 ms | 2,59 ms | 5,45 ms |
+| Intervalle entre vitesses (attendu 50 ms) | 100 | 50,00 ms | 51,10 ms | 52,00 ms |
+| Dessin de la vitesse | 100 | 0,94 ms | 1,56 ms | 9,15 ms |
+| Dessin de la carte | 100 | 1,01 ms | 1,88 ms | 5,80 ms |
+
+Le dessin est mesure dans une fenetre de test avec le tableau de bord de la branche
+p6-validation. L'ecran physique et le trajet complet capteur -> ecran ne sont pas compris.
+Aucune coupure de vitesse sur cet essai court (environ 5 s) : le point ouvert de la
+section 2 reste a verifier.
+Donnees brutes : mesures.csv. Graphique : graphique.svg.
+La section 4 est mise a jour par cette section pour le dessin Qt.
+Ergonomie : fiche prete (FICHE_ERGONOMIE.md), essais non realises.
