@@ -44,6 +44,12 @@ GRAMMAR = [
     "désactiver mode autonome",
     "désactiver le mode autonome",
     "confirmer",
+    "pas confirmer",
+    "ne pas confirmer",
+    "ne confirme pas",
+    "je ne confirme pas",
+    "activer mode autonome",
+    "activez le mode autonome",
     "annuler",
     "pas",
     "[unk]",
@@ -88,9 +94,17 @@ class VoiceSession:
             if "annuler" in words:
                 self.confirm_until = 0.0
                 return None, "Commande annulee"
-            if "confirmer" in words:
+            if words == ["confirmer"]:
                 self.confirm_until = 0.0
                 return "AUTONOMOUS", "Confirme : mode autonome demande"
+
+            self.confirm_until = 0.0
+            self.awake_until = 0.0
+            return None, "Confirmation ambigue : commande annulee"
+
+        if "[unk]" in words or "pas" in words:
+            self.awake_until = self.confirm_until = 0.0
+            return None, "Commande ignoree"
 
         awake = WAKE_WORD in words or now < self.awake_until
         if mode == "AUTONOMOUS":
@@ -122,8 +136,6 @@ class VoiceCmd(Node):
         self._thread.start()
 
     def _handle(self, text):
-        if set(text.split()) == {"[unk]"}:
-            return      # bruit ou mots hors grammaire
         mode, message = self.session.feed(text, time.monotonic())
         self.pub_text.publish(String(data=f"{text} - {message}"))
         if mode:

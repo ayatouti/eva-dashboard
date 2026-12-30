@@ -49,3 +49,19 @@ def test_cancel_and_timeout():
 
 def test_manual_is_immediate():
     assert VoiceSession().feed("désactiver mode autonome", 0.0)[0] == "MANUAL"
+
+
+def test_negative_confirmation():
+    session = VoiceSession()
+    session.feed("vehicule activer mode autonome", 0.0)
+    assert session.feed("pas confirmer", 1.0)[0] is None
+    assert session.feed("confirmer", 2.0)[0] is None
+
+
+def test_ambiguous_confirmation():
+    for phrase in ("confirmer [unk]", "ne pas confirmer",
+                   "confirmer annuler", "bonjour confirmer"):
+        session = VoiceSession()
+        session.feed("vehicule activer mode autonome", 0.0)
+        assert session.feed(phrase, 1.0)[0] is None
+        assert session.feed("confirmer", 2.0)[0] is None

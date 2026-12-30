@@ -31,6 +31,7 @@ class VehicleSim(Node):
         self.t = 0.0
         self.emergency = False
         self._low_battery_warned = False
+        self._empty_battery_warned = False
 
         self.pub_speed = self.create_publisher(Float32, "/vehicle/speed", 10)
         self.pub_battery = self.create_publisher(BatteryState, "/vehicle/battery", 10)
@@ -66,17 +67,30 @@ class VehicleSim(Node):
     # ---------- simulation ----------
     def step(self):
         self.t += self.dt
-        if self.emergency:
+        if self.emergency or self.battery <= 0.0:
+            self.speed = 0.0
             target = 0.0
         elif self.mode == "AUTONOMOUS":
             target = 40.0
+        elif self.mode == "ASSISTED":
+            target = 30.0 + 5.0 * math.sin(0.2 * self.t)
         else:
             target = 30.0 + 20.0 * math.sin(0.2 * self.t)
         self.speed += (target - self.speed) * min(1.0, 2.0 * self.dt)
         self.speed = max(0.0, self.speed)
-        self.pub_speed.publish(Float32(data=float(self.speed)))
 
         self.battery = max(0.0, self.battery - self.dt * (0.0004 + 0.00001 * self.speed))
+
+        if self.battery <= 0.0:
+            self.speed = 0.0
+            if self.mode != "MANUAL":
+                self.mode = "MANUAL"
+                self.publish_mode()
+            if not self._empty_battery_warned:
+                self._empty_battery_warned = True
+                self.alert("CRITICAL", "Batterie vide : vehicule immobilise")
+
+        self.pub_speed.publish(Float32(data=float(self.speed)))
 
         if self.battery < LOW_BATTERY_WARNING and not self._low_battery_warned:
             self._low_battery_warned = True
@@ -95,6 +109,9 @@ class VehicleSim(Node):
         if self.emergency:
             self.alert("WARNING", "Demande refusee : arret d'urgence actif")
             return
+        if self.battery <= 0.0:
+            self.alert("WARNING", "Demande refusee : batterie vide")
+            return
         if requested == "AUTONOMOUS" and self.battery < MIN_BATTERY_FOR_AUTONOMOUS:
             self.alert("WARNING", "Mode autonome refuse : batterie insuffisante")
             return
@@ -107,6 +124,8 @@ class VehicleSim(Node):
     def on_emergency_stop(self, msg):
         if msg.data and not self.emergency:
             self.emergency = True
+            self.speed = 0.0
+            self.pub_speed.publish(Float32(data=0.0))
             self.mode = "MANUAL"
             self.publish_mode()
             self.alert("CRITICAL", "ARRET D'URGENCE active")
