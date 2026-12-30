@@ -25,7 +25,9 @@ class VehicleSim(Node):
         super().__init__("vehicle_sim")
         self.mode = "MANUAL"
         self.speed = 0.0          # km/h
-        self.battery = 1.0        # 0.0 - 1.0
+        # Niveau initial en %, modifiable pour les tests : -p battery:=10.0
+        start = self.declare_parameter("battery", 100.0).value
+        self.battery = max(0.0, min(100.0, start)) / 100.0  # 0.0 - 1.0
         self.t = 0.0
         self.emergency = False
         self._low_battery_warned = False
