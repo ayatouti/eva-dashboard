@@ -39,6 +39,7 @@ CONFIRM_DELAY = 15.0   # secondes pour dire "confirmer"
 GRAMMAR = [
     "véhicule",
     "véhicule activer mode autonome",
+    "véhicule activer le mode autonome",
     "activer le mode autonome",
     "activez mode autonome",
     "désactiver mode autonome",
