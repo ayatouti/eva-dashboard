@@ -142,3 +142,18 @@ Bilan : les six scenarios fonctionnels ont ete observes.
 Une campagne repetee reste necessaire pour mesurer le taux
 de fiabilite statistique et le taux d'erreur de reconnaissance.
 
+
+## Verification finale des frequences - 31/12/2026
+
+| Topic | Attendue | Mesuree | Intervalle min | Intervalle max |
+|---|---|---|---|---|
+| /vehicle/speed | 20 Hz | 19.999 Hz | 48 ms | 53 ms |
+| /vehicle/battery | 1 Hz | 1.000 Hz | 997 ms | 1003 ms |
+| /vehicle/mode | 5 Hz | 5.000 Hz | 198 ms | 202 ms |
+| /perception/obstacles | 10 Hz | 9.999 Hz | 97 ms | 102 ms |
+| /planning/path | 2 Hz | 2.000 Hz | 498 ms | 502 ms |
+
+Les cinq frequences sont conformes.
+Les interruptions signalees par P6 n'ont pas ete reproduites
+durant ces mesures courtes.
+
