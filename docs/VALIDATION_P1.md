@@ -128,3 +128,17 @@ Graphique : docs/tests/integration_finale/graphique.svg
 Limites : mesures en simulation, hors latence de l'ecran physique.
 Taux d'erreur vocal, ergonomie utilisateur, essais sur banc reel
 et tests vocaux negatifs au microphone a completer.
+
+## Validation vocale avec microphone - 31/12/2026
+
+- Activation avec confirmation : OK.
+- Retour vocal en mode manuel : OK.
+- Confirmation negative "pas confirmer" : OK (2 essais observes).
+- Annulation explicite : OK.
+- Activation sans mot de reveil : OK, demande refusee.
+- Confirmation apres expiration du delai : OK, ignoree.
+
+Bilan : les six scenarios fonctionnels ont ete observes.
+Une campagne repetee reste necessaire pour mesurer le taux
+de fiabilite statistique et le taux d'erreur de reconnaissance.
+
